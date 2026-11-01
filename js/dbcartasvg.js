@@ -2,7 +2,7 @@
 // HTML5 SVG vector map and image viewer library with Proj4js transformations
 //
 // https://github.com/egaxegax/dbcartajs.git
-// egax@bk.ru, 2015. v260923.
+// egax@bk.ru, 2015. v261101.
 //
 function dbCartaSvg(cfg) {
   var SVG_NS = 'http://www.w3.org/2000/svg',
@@ -419,6 +419,7 @@ function dbCartaSvg(cfg) {
         if (!doaction) return true;
         var zoom = (self.m.scale > 1 ? self.m.scale : 2-1/self.m.scale);
         if (my > h/2 - w/6 && my < h/2 + w/6) { // home
+          self.attr(self.vp, {transform:'matrix(1 0 0 1 0 0)'});
           return;
         } else if (my > 0 && my < h/2) { // plus
           if (zoom < 50) zoom += 0.5;
